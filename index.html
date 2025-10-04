@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const slider = document.getElementById("slider");
+        const slides = slider.children;
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+          slider.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        function nextSlide() {
+          currentIndex = (currentIndex + 1) % totalSlides;
+          showSlide(currentIndex);
+        }
+
+        setInterval(nextSlide, 5000);
+      });
+    </script>
+  </head>
+  <body>
+    <header>
+      <nav class="fixed top-0 z-50 w-full bg-[#081b29] text-white">
+        <div class="container mx-auto px-4 md:px-4">
+          <div class="flex items-center justify-between py-4">
+            <!-- logo -->
+            <div class="text-2xl md:text-3xl font-bold">
+              <a href="#home">
+                <i class="fa-solid fa-couch"></i>
+              </a>
+              <a class="text-white" href="#home">Woodify</a>
+            </div>
+            <!-- desktop icon -->
+            <div class="hidden md:flex items-center space-x-8">
+              <a href="#home" class="hover:text-red-600">Home</a>
+              <a href="#product" class="hover:text-red-600">Products</a>
+              <a href="#review" class="hover:text-red-600">Reviews</a>
+              <a href="#contact" class="hover:text-red-600">Contact</a>
+            </div>
+            <!-- mobile icon  -->
+            <div class="md:hidden">
+              <i class="fa-solid fa-bars"></i>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section id="home" class="relative w-full overflow-hidden text-black">
+        <div id="slider" class="flex transition-transform duration-600">
+          <!-- slide1 -->
+          <div
+            class="relative w-full flex shrink-0 h-[400px] md:h-[600px] overflow-hidden"
+          >
+            <img
+              src="sofa-baner.jpg"
+              alt="gpu"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center py-8 space-y-4">
+                <h1 class="text-3xl md:text-6xl font-extrabold text-blue-700">
+                  Comfort Meets Elegance
+                </h1>
+                <p class="text-base md:text-xl text-white mx-auto">
+                  Transform your living space with our premium furniture
+                  collection
+                </p>
+                <a
+                  href="#product"
+                  class="border border-blue-500 rounded-full bg-blue-400 transition duration-200 hover:bg-blue-800 text-white px-5 py-2 font-bold md:px-7 md:py-3"
+                >
+                  Shop Now
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- slide2 -->
+          <div
+            class="relative w-full flex shrink-0 h-[400px] md:h-[600px] overflow-hidden"
+          >
+            <img
+              src="wardrobe.jpg"
+              alt="gpu"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center py-8 space-y-4">
+                <h1 class="text-3xl md:text-6xl font-extrabold text-blue-700">
+                  Style Meets Functionality
+                </h1>
+                <p class="text-base md:text-xl text-white mx-auto">
+                  Organize your essentials with our elegant, space-saving
+                  wardrobes
+                </p>
+                <a
+                  href="#product"
+                  class="border border-blue-500 rounded-full bg-blue-400 transition duration-200 hover:bg-blue-800 text-white px-5 py-2 font-bold md:px-7 md:py-3"
+                >
+                  Shop Now
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- product section -->
+
+      <section id="product" class="py-16 md:py-20 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-8">
+          <div class="text-center mb-12">
+            <h1
+              class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-4"
+            >
+              Our Products
+            </h1>
+            <p class="text-gray-800 text-base md:text-lg">
+              Discover our collection and premium furniture
+            </p>
+          </div>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+          >
+            <!-- product-1 -->
+            <div
+              class="bg-white rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 hover:scale-105 overflow-hidden"
+            >
+              <div id="img-div" class="relative h-64 md:h-72 overflow-hidden">
+                <img src="sofa-baner.jpg" alt="sofa" class="w-full h-full" />
+              </div>
+              <div id="text-div" class="p-4 md:p-6">
+                <h2 class="text-lg md:text-xl font-semibold mb-2">
+                  Premium Sofa Set
+                </h2>
+                <p class="text-sm text-gray-600 mb-4">
+                  Comfortable 5-seater sofa with premium fabric and modern
+                  design
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-amber-700 text-xl md:text-2xl font-semibold"
+                    >Tk. 30,000</span
+                  >
+                  <button
+                    class="border border-blue-500 rounded-full bg-amber-700 transition duration-200 hover:bg-blue-800 text-white px-4 py-2 font-bold md:px-6 md:py-2"
+                  >
+                    Shop Now
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- product-2 -->
+            <div
+              class="bg-white rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 hover:scale-105 overflow-hidden"
+            >
+              <div id="img-div" class="relative h-64 md:h-72 overflow-hidden">
+                <img src="bed-baner.jpg" alt="sofa" class="w-full h-full" />
+              </div>
+              <div id="text-div" class="p-4 md:p-6">
+                <h2 class="text-lg md:text-xl font-semibold mb-2">
+                  King Size Bed
+                </h2>
+                <p class="text-sm text-gray-600 mb-4">
+                  Elegant bed frame featuring premium comfort and durable
+                  mattress support
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-amber-700 text-xl md:text-2xl font-semibold"
+                    >Tk. 20,000</span
+                  >
+                  <button
+                    class="border border-blue-500 rounded-full bg-amber-700 transition duration-200 hover:bg-blue-800 text-white px-4 py-2 font-bold md:px-6 md:py-2"
+                  >
+                    Shop Now
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- product-3 -->
+            <div
+              class="bg-white rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 hover:scale-105 overflow-hidden"
+            >
+              <div id="img-div" class="relative h-64 md:h-72 overflow-hidden">
+                <img src="dinning-table.jpg" alt="sofa" class="w-full h-full" />
+              </div>
+              <div id="text-div" class="p-4 md:p-6">
+                <h2 class="text-lg md:text-xl font-semibold mb-2">
+                  Luxury Dining Table
+                </h2>
+                <p class="text-sm text-gray-600 mb-4">
+                  Premium 10-seater wooden dining table featuring elegant
+                  chairs.
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-amber-700 text-xl md:text-2xl font-semibold"
+                    >Tk. 35,000</span
+                  >
+                  <button
+                    class="border border-blue-500 rounded-full bg-amber-700 transition duration-200 hover:bg-blue-800 text-white px-4 py-2 font-bold md:px-6 md:py-2"
+                  >
+                    Shop Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- prodcut-4 -->
+            <div
+              class="bg-white rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 hover:scale-105 overflow-hidden"
+            >
+              <div id="img-div" class="relative h-64 md:h-72 overflow-hidden">
+                <img src="study-desk.jpg" alt="sofa" class="w-full h-full" />
+              </div>
+              <div id="text-div" class="p-4 md:p-6">
+                <h2 class="text-lg md:text-xl font-semibold mb-2">
+                  Study Table
+                </h2>
+                <p class="text-sm text-gray-600 mb-4">
+                  Comfortable study table with sleek design and ample workspace
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-amber-700 text-xl md:text-2xl font-semibold"
+                    >Tk. 18,000</span
+                  >
+                  <button
+                    class="border border-blue-500 rounded-full bg-amber-700 transition duration-200 hover:bg-blue-800 text-white px-4 py-2 font-bold md:px-6 md:py-2"
+                  >
+                    Shop Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- product-5 -->
+            <div
+              class="bg-white rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 hover:scale-105 overflow-hidden"
+            >
+              <div id="img-div" class="relative h-64 md:h-72 overflow-hidden">
+                <img
+                  src="dreesing-table.jpg"
+                  alt="dressing-table"
+                  class="w-full h-full"
+                />
+              </div>
+              <div id="text-div" class="p-4 md:p-6">
+                <h2 class="text-lg md:text-xl font-semibold mb-2">
+                  Dressing Table
+                </h2>
+                <p class="text-sm text-gray-600 mb-4">
+                  Elegant dressing table with spacious drawers and stylish
+                  design
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-amber-700 text-xl md:text-2xl font-semibold"
+                    >Tk. 10,000</span
+                  >
+                  <button
+                    class="border border-blue-500 rounded-full bg-amber-700 transition duration-200 hover:bg-blue-800 text-white px-4 py-2 font-bold md:px-6 md:py-2"
+                  >
+                    Shop Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- product-6 -->
+            <div
+              class="bg-white rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 hover:scale-105 overflow-hidden"
+            >
+              <div id="img-div" class="relative h-64 md:h-72 overflow-hidden">
+                <img src="wardrobe.jpg" alt="sofa" class="w-full h-full" />
+              </div>
+              <div id="text-div" class="p-4 md:p-6">
+                <h2 class="text-lg md:text-xl font-semibold mb-2">Wardrobe</h2>
+                <p class="text-sm text-gray-600 mb-4">
+                  Spacious wardrobe with premium finish and modern design
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-amber-700 text-xl md:text-2xl font-semibold"
+                    >Tk. 45,000</span
+                  >
+                  <button
+                    class="border border-blue-500 rounded-full bg-amber-700 transition duration-200 hover:bg-blue-800 text-white px-4 py-2 font-bold md:px-6 md:py-2"
+                  >
+                    Shop Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Review Section -->
+
+      <section id="review" class="py-16 md:py-20 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-8">
+          <div class="text-center mb-12">
+            <h1
+              class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-4"
+            >
+              Customer Reviews
+            </h1>
+            <p class="text-gray-800 text-base md:text-lg">
+              See what our satisfied customer have to say
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            <!-- person1 -->
+            <div class="bg-gray-50 p-6 md:p-8 rounded-lg shadow-md">
+              <div class="flex mb-4">
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+              </div>
+              <p class="text-gray-700 mb-6 italic text-sm md:text-base">
+                "Outstanding craftsmanship! The bed is sturdy and beautifully
+                designed. Delivery was smooth, and the support team handled
+                everything with great professionalism."
+              </p>
+              <div class="flex items-center">
+                <img
+                  src="person1.jpg"
+                  alt="coustomerphoto"
+                  class="h-12 rounded-full mr-2 ring-2"
+                />
+                <div>
+                  <h3 class="font-semibold text-gray-800">Imtiaj Ahmed</h3>
+                  <p class="text-gray-700 text-sm md:text-sm">Verified Buyer</p>
+                </div>
+              </div>
+            </div>
+            <!-- person2 -->
+            <div class="bg-gray-50 p-6 md:p-8 rounded-lg shadow-md">
+              <div class="flex mb-4">
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+              </div>
+              <p class="text-gray-700 mb-6 italic text-sm md:text-base">
+                "Amazing experience! The dining table looks elegant and feels
+                durable. The delivery was on schedule, and the furniture
+                exceeded all my expectations."
+              </p>
+              <div class="flex items-center">
+                <img
+                  src="person2.jpg"
+                  alt="coustomerphoto"
+                  class="h-12 rounded-full mr-2 ring-2"
+                />
+                <div>
+                  <h3 class="font-semibold text-gray-800">Mahmud Tareq</h3>
+                  <p class="text-gray-700 text-sm md:text-sm">Verified Buyer</p>
+                </div>
+              </div>
+            </div>
+            <!-- person3 -->
+            <div class="bg-gray-50 p-6 md:p-8 rounded-lg shadow-md">
+              <div class="flex mb-4">
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+                <i class="fa-solid fa-star" style="color: #ffd43b"></i>
+              </div>
+              <p class="text-gray-700 mb-6 italic text-sm md:text-base">
+                "Superb quality furniture! The wardrobe has a premium finish and
+                perfect fitting. Delivery was quick, and the installation team
+                was very polite."
+              </p>
+              <div class="flex items-center">
+                <img
+                  src="person3.jpg"
+                  alt="coustomerphoto"
+                  class="h-12 rounded-full mr-2 ring-2"
+                />
+                <div>
+                  <h3 class="font-semibold text-gray-800">Maynuddin Arfin</h3>
+                  <p class="text-gray-700 text-sm md:text-sm">Verified Buyer</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+
+      <section id="contact" class="py-16 md:py-20 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-8">
+          <div class="text-center mb-12">
+            <h1
+              class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-4"
+            >
+              Contact Us
+            </h1>
+            <p class="text-gray-800 text-base md:text-lg">
+              We are here to help you
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-8">
+            <!-- contact information -->
+            <div class="space-y-6">
+              <div class="flex items-start">
+                <div>
+                  <i
+                    class="fa-solid fa-location-dot text-amber-700 text-4xl mr-3"
+                  ></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-lg">Visit Our Showroom</h3>
+                  <p class="text-gray-700">
+                    House 2, Road 12, Chandgaon R/A, Chittagong
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start">
+                <div>
+                  <i class="fa-solid fa-phone text-amber-700 text-4xl mr-3"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-lg">Call Us</h3>
+                  <p class="text-gray-700">+8801306728033</p>
+                </div>
+              </div>
+
+              <div class="flex items-start">
+                <div>
+                  <i
+                    class="fa-solid fa-envelope text-amber-700 text-4xl mr-3"
+                  ></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-lg">Email Us</h3>
+                  <p>support@woodify.com</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- contact form -->
+            <div class="bg-white p-6 md:p-8 rounded-lg shadow-md">
+              <form action="" class="space-y-4">
+                <div>
+                  <label
+                    for="name"
+                    class="block text-sm font-semibold text-gray-700 mb-2"
+                    >Your Name</label
+                  >
+                  <input
+                    type="text"
+                    placeholder="Enter your name"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="email"
+                    class="block text-sm font-semibold text-gray-700 mb-2"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    placeholder="Enter your email"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="message"
+                    class="block text-sm font-semibold text-gray-700 mb-2"
+                    >Message</label
+                  >
+                  <textarea
+                    name="message"
+                    rows="5"
+                    placeholder="How can I help you?"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg"
+                  ></textarea>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter section -->
+      <section id="newslatter" class="bg-[#196397] py-16 md:py-20">
+        <div class="container mx-auto px-4 text-center">
+          <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+              Subscribe to our Newsletter
+            </h2>
+            <p class="text-white text-base md:text-lg mb-8">
+              Get the latest on modern collections, limited offers, and design
+              trends in your inbox
+            </p>
+            <div class="flex flex-col">
+              <input
+                type="email"
+                id="email"
+                placeholder="Enter you email"
+                class="px-4 py-3 rounded-lg border border-gray-700 bg-white mb-2"
+              />
+              <button
+                class="px-4 py-3 rounded-lg border border-gray-700 bg-white font-bold text-amber-700 hover:bg-[#081b29] hover:text-white"
+              >
+                Subscribe Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-[#081b29] text-white py-8">
+      <div class="container mx-auto px-4 md:px-8">
+        <div
+          class="flex flex-col md:flex-row justify-between items-center text-center md:text-left space-y-6 md:space-y-0"
+        >
+          <!-- Copyright -->
+          <div>
+            <p class="text-sm md:text-base">
+              &copy; 2025
+              <span class="font-semibold text-amber-500">Woodify</span>. All
+              rights reserved.
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="flex space-x-6">
+            <a href="#home" class="hover:text-amber-400 transition">Home</a>
+            <a href="#product" class="hover:text-amber-400 transition"
+              >Product</a
+            >
+            <a href="#contact" class="hover:text-amber-400 transition"
+              >Contact</a
+            >
+          </div>
+
+          <!-- Social Icons -->
+          <div class="flex space-x-4">
+            <a
+              href="#"
+              class="text-white hover:text-amber-400 text-xl transition duration-300"
+            >
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a
+              href="#"
+              class="text-white hover:text-amber-400 text-xl transition duration-300"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              href="#"
+              class="text-white hover:text-amber-400 text-xl transition duration-300"
+            >
+              <i class="fab fa-twitter"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
